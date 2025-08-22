@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %} Jobseeker Login Page {% endblock %}
+<!-- {% block user_login %} active {% endblock %} -->
+
+{% block content %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+    <a href="index.html" class="navbar-brand d-flex align-items-center text-center py-0 px-4 px-lg-5">
+        <h1 class="m-0 text-primary">JobEntry</h1>
+    </a>
+    <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto p-4 p-lg-0">
+            <a href="{% url 'home' %}" class="nav-item nav-link active">Home</a>
+            <a href="about.html" class="nav-item nav-link">About</a>
+            <!-- <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">LOGIN</a>
+                <div class="dropdown-menu rounded-0 m-0">
+                    <a href="{% url 'jobseeker_login' %}" class="dropdown-item">JOBSEEKER</a>
+                    <a href="" class="dropdown-item">EMPLOYER</a>
+                    <a href="" class="dropdown-item">ADMIN</a>
+                </div>
+            </div> -->
+            <!-- <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Jobs</a>
+                <div class="dropdown-menu rounded-0 m-0">
+                    <a href="job-list.html" class="dropdown-item">Job List</a>
+                    <a href="job-detail.html" class="dropdown-item">Job Detail</a>
+                </div>
+            </div> -->
+            <!-- <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                <div class="dropdown-menu rounded-0 m-0">
+                    <a href="category.html" class="dropdown-item">Job Category</a>
+                    <a href="testimonial.html" class="dropdown-item">Testimonial</a>
+                    <a href="404.html" class="dropdown-item">404</a>
+                </div>
+            </div> -->
+            <a href="contact.html" class="nav-item nav-link">Contact</a>
+        </div>
+        <!-- <a href="" class="btn btn-primary rounded-0 py-4 px-lg-5 d-none d-lg-block">Post A Job<i class="fa fa-arrow-right ms-3"></i></a>
+    </div> -->
+</nav>
+<!-- Navbar End -->
+{% endblock %}
+
+<form class="container mt-4" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label>First Name</label>
+            <input type="text" class="form-control" name="first_name" id="first_name" placeholder="Enter First Name">
+        </div>
+        <div class="form-group col-md-6">
+            <label>Last Name</label>
+            <input type="text" class="form-control" name="last_name" id="last_name" placeholder="Enter Last Name">
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="form-group col-md-12">
+            <label>Username</label>
+            <input type="text" class="form-control" name="username" id="username" placeholder="Enter Username">
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="form-group col-md-6">
+            <label>Password</label>
+            <input type="password" class="form-control" name="password1" id="password1" placeholder="Enter Password">
+        </div>
+        <div class="form-group col-md-6">
+            <label>Confirm Password</label>
+            <input type="password" class="form-control" name="password2" id="password2" placeholder="Confirm Password">
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="form-group col-md-6">
+            <label>Email Id</label>
+            <input type="email" class="form-control" name="email" id="email" placeholder="Enter Email Id">
+        </div>
+        <div class="form-group col-md-6">
+            <label>Contact Number</label>
+            <input type="tel" class="form-control" name="phone" id="phone" placeholder="Enter Contact Number">
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="form-group col-md-6">
+            <label>Gender</label>
+            <div style="border: 1px solid lightgrey; padding: 5px; border-radius: 6px;">
+            <div class="form-check form-check-inline">
+                <input type="radio" class="custom-control-input" name="gender" id="male" value="Male">
+                <label for="male" class="custom-control-label">Male</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input type="radio" class="custom-control-input" name="gender" id="female" value="Female">
+                <label for="female" class="custom-control-label">Female</label>
+            </div>
+        </div>
+        </div>
+        <div class="form-group col-md-6">
+            <label>Logo of the Company</label>
+            <input type="file" class="form-control" name="image" id="image" placeholder="Enter Last Name">
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="form-group col-md-12">
+            <label>Company Name</label>
+            <input type="text" class="form-control" name="company_name" id="company_name" placeholder="Enter Name of the Company">
+        </div>
+    </div>
+    <br>
+<input type="submit" value="Submit" class="btn" style="background-color: #4f868c; color: white; font-size: larger; width: 8rem;">
+</form>
+{% endblock %}

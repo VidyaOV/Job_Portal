@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %} Jobseeker Login Page {% endblock %}
+{% block user_login %} active {% endblock %}
+
+{% block content %}
+
+{% block navbar %}
+
+<nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+    <a href="index.html" class="navbar-brand d-flex align-items-center text-center py-0 px-4 px-lg-5">
+        <h1 class="m-0 text-primary">ADD JOBS HERE</h1>
+    </a>
+    <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto p-4 p-lg-0">
+            <a href="" class="nav-item nav-link active">Employee Home</a>
+            <a href="/add_job/" class="nav-item nav-link">Add Job</a>
+            <a href="/job_list/" class="nav-item nav-link">Job List</a>
+            <a href="/all_applicants/" class="nav-item nav-link">All Applicants</a>
+          
+          
+           
+            <a href="/logout/" class="nav-item nav-link">LOGOUT</a>
+        </div>
+        
+      
+</nav>
+<!-- Navbar End -->
+{% endblock %}
+
+<form class="container mt-3" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="row">
+        <div class="form-group col-md-12">
+            <label>Job Title</label>
+            <input type="text" class="form-control" name="job_title" id="job_title" placeholder="Job Title" required>
+        </div>
+    </div>
+    
+    <div class="row mt-3">
+        <div class="form-group col-md-6">
+            <label>Start Date</label>
+            <input type="date" class="form-control" name="start_date" id="start_date" placeholder="Start Date" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label>End Date</label>
+            <input type="date" class="form-control" name="end_date" id="end_date" placeholder="End Date" required>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="form-group col-md-6">
+            <label>Experience (in years)</label>
+            <input type="text" class="form-control" name="experience" id="experience" placeholder="Experience required (in years)" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label>Salary (per month)</label>
+            <input type="tel" class="form-control" name="salary" id="salary" placeholder="Enter Salary (per month)" required>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="form-group col-md-12">
+            <label>Skills Required</label>
+            <input type="text" class="form-control" name="skills" id="skills" placeholder="Enter the required skills for the job" required>
+        </div>
+        </div>
+    
+    <div class="row mt-3">
+        <div class="form-group col-md-12">
+            <label>Company Location</label>
+            <input type="text" class="form-control" name="location" id="location" placeholder="Enter exact location of the Company" required>
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="form-group col-md-12">
+            <label>Job Category</label>
+            <input type="text" class="form-control" name="category" id="category" placeholder="Enter the job category" required>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="form-group col-md-12">
+            <label>Job Description</label>
+           <textarea name="description" id="description" class="form-control" cols="30" rows="4" placeholder="Description of the exact job" required></textarea>
+        </div>
+    </div>
+<input type="submit" value="Submit" class="btn mt-3" style="background-color: #4f868c; color: white; font-size: larger; width: 8rem;">
+</form>
+{% endblock %}
+{% block js %}
+<script>
+    {% if alert %}
+    alert("Job added successfully.")
+    window.location = "/job_list"
+    {% endif %}
+</script>
+{% endblock %}
+
+
+

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %} Jobseeker Login Page {% endblock %}
+{% block user_login %} active {% endblock %}
+
+{% block content %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+    <a href="index.html" class="navbar-brand d-flex align-items-center text-center py-0 px-4 px-lg-5">
+        <h1 class="m-0 text-primary">ALL JOBS</h1>
+    </a>
+    <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto p-4 p-lg-0">
+            <a href="" class="nav-item nav-link active">Jobseeker Home</a>
+            <a href="/all_jobs/" class="nav-item nav-link">Job List</a>
+            
+            <a href="/logout/" class="nav-item nav-link">LOGOUT</a>
+        </div>
+        
+        
+        <!-- <a href="" class="btn btn-primary rounded-0 py-4 px-lg-5 d-none d-lg-block">Post A Job<i class="fa fa-arrow-right ms-3"></i></a>
+    </div> -->
+</nav>
+<!-- Navbar End -->
+{% endblock %}
+
+
+
+
+
+<div class="container mt-4">
+    <table class="table table-hover" id="example">
+        <thead>
+            <tr>
+                <th>Sr.No</th>
+                <th>Company Name</th>
+                <th>Job Title</th>
+                <th>Salary</th>
+                <th>Location</th>
+                <th>Created On</th>
+                <th>Apply</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{job.company.company_name}}</td>
+                <td>{{job.title}}</td>
+                <td>{{job.salary}}</td>
+                <td>{{job.location}}</td>
+                <td>{{job.creation_date}}</td>
+    
+                {% if job.id in data %}
+                <td><a class="btn btn-success">Applied</a></td>
+                {% else %}
+                <td><a href="/job_detail/{{job.id}}/" class="btn btn-success">Apply</a></td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% endblock %}
